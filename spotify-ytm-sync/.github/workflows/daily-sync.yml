@@ -26,9 +26,9 @@ jobs:
       - name: Synchronize playlists
         working-directory: spotify-ytm-sync
         env:
-          YTM_OAUTH_JSON: \${{ secrets.YTM_OAUTH_JSON }}
-          YTM_OAUTH_CLIENT_ID: \${{ secrets.YTM_OAUTH_CLIENT_ID }}
-          YTM_OAUTH_CLIENT_SECRET: \${{ secrets.YTM_OAUTH_CLIENT_SECRET }}
-          YTM_GLOBAL_PLAYLIST_ID: \${{ vars.YTM_GLOBAL_PLAYLIST_ID }}
-          YTM_BULGARIA_PLAYLIST_ID: \${{ vars.YTM_BULGARIA_PLAYLIST_ID }}
+          YTM_OAUTH_JSON: ${{ secrets.YTM_OAUTH_JSON }}
+          YTM_OAUTH_CLIENT_ID: ${{ secrets.YTM_OAUTH_CLIENT_ID }}
+          YTM_OAUTH_CLIENT_SECRET: ${{ secrets.YTM_OAUTH_CLIENT_SECRET }}
+          YTM_GLOBAL_PLAYLIST_ID: ${{ vars.YTM_GLOBAL_PLAYLIST_ID }}
+          YTM_BULGARIA_PLAYLIST_ID: ${{ vars.YTM_BULGARIA_PLAYLIST_ID }}
         run: python sync.py
