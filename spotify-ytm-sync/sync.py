@@ -64,9 +64,14 @@ def choose_match(yt: YTMusic, title: str, artist: str) -> dict[str, Any] | None:
     if not candidates:
         return None
     candidates.sort(key=lambda pair: pair[0], reverse=True)
-    if candidates[0][0] < 2:
+    best_score, best_item = candidates[0]
+    best_title = norm(best_item.get("title", ""))
+    best_artists = norm(" ".join(a.get("name", "") for a in best_item.get("artists", []) or []))
+    title_ok = wanted_title == best_title or wanted_title in best_title or best_title in wanted_title
+    artist_ok = wanted_artist in best_artists or best_artists in wanted_artist
+    if not title_ok or not artist_ok or best_score < 2:
         return None
-    return candidates[0][1]
+    return best_item
 
 
 def sync_one(yt: YTMusic, key: str) -> None:
